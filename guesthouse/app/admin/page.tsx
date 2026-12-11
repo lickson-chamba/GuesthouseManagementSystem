@@ -62,11 +62,10 @@ export default function AdminPage() {
            booking_rooms(rooms(room_number, room_types(name)))`
         )
         .gte("check_out", today)
-        .order("check_in", { ascending: true })
-        .returns<BookingRow[]>();
+        .order("check_in", { ascending: true });
 
       if (error) setError(error.message);
-      else setBookings(data ?? []);
+      else setBookings((data ?? []) as unknown as BookingRow[]);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {

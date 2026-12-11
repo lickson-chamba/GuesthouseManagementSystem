@@ -44,18 +44,17 @@ export default function Home() {
 
   // Fetches availability only. Does NOT touch the booking form.
 const fetchRooms = async () => {
-  const { data, error } = await supabase
-    .rpc("available_rooms", {
-      p_check_in: checkIn,
-      p_check_out: checkOut,
-    })
-    .returns<AvailableRoom[]>();
+  const { data, error } = await supabase.rpc("available_rooms", {
+    p_check_in: checkIn,
+    p_check_out: checkOut,
+  });
 
   if (error) {
     setError(error.message);
     return;
   }
-  setRooms(data ?? []);
+  // The client has no generated types, so tell TypeScript the shape here
+  setRooms((data ?? []) as AvailableRoom[]);
   setSearched(true);
 };
 
